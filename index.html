@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shine Auto Wash</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--black:#080808;--deep:#0d0d0d;--panel:#111111;--border:#1e1e1e;--accent:#00d4ff;--accent2:#0099cc;--gold:#f0c040;--white:#f5f5f5;--gray:#999;--light:#ccc}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--white);font-family:'DM Sans',sans-serif;overflow-x:hidden;cursor:none}
+.cursor{position:fixed;width:12px;height:12px;background:var(--accent);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .2s,height .2s;mix-blend-mode:screen}
+.cursor-ring{position:fixed;width:36px;height:36px;border:1px solid rgba(0,212,255,.4);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:transform .15s ease-out,width .3s,height .3s}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:20px 60px;background:linear-gradient(to bottom,rgba(8,8,8,.95),transparent);backdrop-filter:blur(4px)}
+.logo{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:4px;color:var(--white);text-decoration:none}
+.logo span{color:var(--accent)}
+nav ul{list-style:none;display:flex;gap:40px}
+nav ul a{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:2px;color:var(--gray);text-decoration:none;text-transform:uppercase;transition:color .2s}
+nav ul a:hover{color:var(--accent)}
+.hero{position:relative;height:100vh;display:flex;align-items:center;overflow:hidden;background:var(--black)}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 60% 60% at 70% 50%,rgba(0,180,255,.07) 0%,transparent 70%),radial-gradient(ellipse 40% 40% at 20% 80%,rgba(0,100,180,.05) 0%,transparent 60%)}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(0,212,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,.03) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse at center,black 30%,transparent 80%)}
+.hero-content{position:relative;z-index:2;padding:0 60px;max-width:800px}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(0,212,255,.08);border:1px solid rgba(0,212,255,.2);border-radius:2px;padding:6px 16px;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:3px;color:var(--accent);text-transform:uppercase;margin-bottom:32px;animation:fadeUp .8s ease both}
+.hero-badge::before{content:'';width:6px;height:6px;background:var(--accent);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
+h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(80px,12vw,160px);line-height:.9;letter-spacing:2px;color:var(--white);animation:fadeUp .8s .1s ease both}
+h1 .al{display:block;color:transparent;-webkit-text-stroke:1px var(--accent)}
+.hero-desc{margin-top:28px;font-size:16px;font-weight:300;color:var(--gray);line-height:1.7;max-width:440px;animation:fadeUp .8s .2s ease both}
+.hero-cta{margin-top:48px;display:flex;gap:16px;flex-wrap:wrap;animation:fadeUp .8s .3s ease both}
+.btn-p{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:var(--black);font-family:'Space Mono',monospace;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:16px 32px;text-decoration:none;transition:all .2s;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%)}
+.btn-p:hover{background:var(--white);transform:translateY(-2px);box-shadow:0 0 30px rgba(0,212,255,.3)}
+.btn-s{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--border);color:var(--light);font-family:'Space Mono',monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;padding:16px 32px;text-decoration:none;transition:all .2s}
+.btn-s:hover{border-color:var(--accent);color:var(--accent)}
+.stats-strip{border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--panel);display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:32px 40px;border-right:1px solid var(--border);position:relative;overflow:hidden}
+.stat:last-child{border-right:none}
+.stat::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--accent);transform:scaleY(0);transition:transform .3s}
+.stat:hover::before{transform:scaleY(1)}
+.sn{font-family:'Bebas Neue',sans-serif;font-size:52px;color:var(--accent);line-height:1}
+.sl{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--gray);text-transform:uppercase;margin-top:6px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+section{padding:100px 60px}
+.lbl{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:4px;color:var(--accent);text-transform:uppercase;margin-bottom:20px;display:flex;align-items:center;gap:12px}
+.lbl::before{content:'';width:40px;height:1px;background:var(--accent)}
+h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(40px,6vw,72px);letter-spacing:1px;line-height:1;color:var(--white);margin-bottom:16px}
+.sub{font-size:15px;color:var(--gray);font-weight:300;max-width:480px;line-height:1.7}
+#hizmetler{background:var(--deep)}
+.sh{margin-bottom:64px}
+.sg{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border)}
+.sc{background:var(--panel);padding:48px 40px;position:relative;overflow:hidden;transition:background .3s;cursor:default}
+.sc::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),transparent);transform:scaleX(0);transform-origin:left;transition:transform .4s}
+.sc:hover{background:#141414}
+.sc:hover::after{transform:scaleX(1)}
+.si{font-size:36px;margin-bottom:24px;display:block}
+.sname{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:1px;color:var(--white);margin-bottom:12px}
+.sdesc{font-size:14px;color:var(--gray);line-height:1.7;font-weight:300}
+.sprice{margin-top:24px;font-family:'Space Mono',monospace;font-size:12px;color:var(--accent);letter-spacing:1px}
+.stag{position:absolute;top:24px;right:24px;background:rgba(0,212,255,.1);border:1px solid rgba(0,212,255,.2);color:var(--accent);font-family:'Space Mono',monospace;font-size:9px;letter-spacing:2px;padding:4px 10px;text-transform:uppercase}
+#nasil{background:var(--black)}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;margin-top:64px}
+.sl2{display:flex;flex-direction:column}
+.step{display:flex;gap:24px;padding:32px 0;border-bottom:1px solid var(--border);transition:padding-left .3s}
+.step:first-child{border-top:1px solid var(--border)}
+.step:hover{padding-left:12px}
+.snum{font-family:'Bebas Neue',sans-serif;font-size:56px;color:var(--border);line-height:1;flex-shrink:0;width:60px;transition:color .3s}
+.step:hover .snum{color:var(--accent)}
+.stc h3{font-size:18px;font-weight:600;color:var(--white);margin-bottom:8px}
+.stc p{font-size:14px;color:var(--gray);line-height:1.7;font-weight:300}
+.sv{position:relative;height:500px;background:var(--panel);border:1px solid var(--border);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.svi{text-align:center;z-index:2;position:relative}
+.bi{font-size:120px;display:block;animation:float 4s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+.sv::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,212,255,.06) 0%,transparent 70%)}
+.rings{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.ring{position:absolute;border:1px solid rgba(0,212,255,.08);border-radius:50%;animation:er 4s ease-in-out infinite}
+.ring:nth-child(1){width:200px;height:200px;animation-delay:0s}
+.ring:nth-child(2){width:320px;height:320px;animation-delay:.8s}
+.ring:nth-child(3){width:440px;height:440px;animation-delay:1.6s}
+@keyframes er{0%,100%{opacity:.3;transform:scale(.97)}50%{opacity:1;transform:scale(1.03)}}
+#yorumlar{background:var(--deep)}
+.rh{display:flex;align-items:center;gap:24px;margin-bottom:48px}
+.rnum{font-family:'Bebas Neue',sans-serif;font-size:96px;color:var(--gold);line-height:1}
+.rstars{font-size:28px;letter-spacing:4px;color:var(--gold)}
+.rmeta{font-size:14px;color:var(--gray);margin-top:6px}
+.rg{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border)}
+.rc{background:var(--panel);padding:36px 32px;transition:background .3s}
+.rc:hover{background:#141414}
+.rs{font-size:14px;color:var(--gold);letter-spacing:2px;margin-bottom:20px}
+.rt{font-size:14px;color:var(--light);line-height:1.8;font-weight:300;font-style:italic}
+.ra{margin-top:24px;display:flex;align-items:center;gap:12px}
+.rav{width:36px;height:36px;background:var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:14px;color:var(--accent);flex-shrink:0}
+.rname{font-size:13px;font-weight:600;color:var(--white)}
+.rdate{font-family:'Space Mono',monospace;font-size:10px;color:var(--gray);letter-spacing:1px;margin-top:2px}
+#saatler{background:var(--black)}
+.hc{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;margin-top:64px}
+.hr{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid var(--border);transition:padding-left .2s}
+.hr:hover{padding-left:8px}
+.hday{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:1px;color:var(--gray);text-transform:uppercase}
+.htime{font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--accent);letter-spacing:1px;display:flex;align-items:center;gap:10px}
+.ob{display:inline-flex;align-items:center;gap:6px;background:rgba(0,212,255,.08);border:1px solid rgba(0,212,255,.2);padding:4px 12px;font-family:'Space Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--accent)}
+.ob::before{content:'';width:5px;height:5px;background:var(--accent);border-radius:50%;animation:pulse 2s infinite}
+.cp{background:var(--panel);border:1px solid var(--border);padding:48px 40px;position:relative;overflow:hidden}
+.cp::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2),transparent)}
+.ci{display:flex;gap:16px;align-items:flex-start;margin-bottom:32px}
+.ci:last-child{margin-bottom:0}
+.cico{width:40px;height:40px;background:rgba(0,212,255,.08);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.clbl{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--gray);text-transform:uppercase;margin-bottom:6px}
+.cval{font-size:15px;color:var(--white);line-height:1.5}
+.cval a{color:var(--accent);text-decoration:none}
+.cval a:hover{text-decoration:underline}
+.mb{display:inline-flex;align-items:center;gap:10px;margin-top:32px;background:var(--accent);color:var(--black);font-family:'Space Mono',monospace;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:14px 28px;text-decoration:none;transition:all .2s;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,0 100%)}
+.mb:hover{background:var(--white);box-shadow:0 0 20px rgba(0,212,255,.3)}
+footer{background:var(--panel);border-top:1px solid var(--border);padding:48px 60px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:24px}
+.fl{font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:4px;color:var(--white)}
+.fl span{color:var(--accent)}
+.fi{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:1px;color:var(--gray)}
+.flinks{display:flex;gap:24px}
+.flinks a{font-family:'Space Mono',monospace;font-size:10px;color:var(--gray);text-decoration:none;transition:color .2s}
+.flinks a:hover{color:var(--accent)}
+.scroll-line{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2));z-index:200;transition:width .1s}
+@media(max-width:900px){nav{padding:16px 24px}nav ul{display:none}section{padding:60px 24px}.hero-content{padding:0 24px}.stats-strip{grid-template-columns:repeat(2,1fr)}.sg{grid-template-columns:1fr}.steps,.hc{grid-template-columns:1fr;gap:40px}.rg{grid-template-columns:1fr}footer{padding:32px 24px;flex-direction:column;text-align:center}}
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cr"></div>
+<div class="scroll-line" id="sl"></div>
+<nav>
+  <a href="#" class="logo">SHINE<span>.</span>AUTO</a>
+  <ul>
+    <li><a href="#hizmetler">Hizmetler</a></li>
+    <li><a href="#nasil">Nasıl Çalışır</a></li>
+    <li><a href="#yorumlar">Yorumlar</a></li>
+    <li><a href="#saatler">İletişim</a></li>
+  </ul>
+</nav>
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Avcılar / İstanbul — Şu An Açık</div>
+    <h1>SHINE<span class="al">AUTO</span>WASH</h1>
+    <p class="hero-desc">Firuzköy'de premium self-servis araç yıkama deneyimi. Kendi araçını kendi ellerin ile yıka — ya da bize bırak.</p>
+    <div class="hero-cta">
+      <a href="tel:+905462125887" class="btn-p">📞 Hemen Ara</a>
+      <a href="#hizmetler" class="btn-s">Hizmetleri Gör →</a>
+    </div>
+  </div>
+</section>
+<div class="stats-strip">
+  <div class="stat"><div class="sn">5.0</div><div class="sl">Google Puanı</div></div>
+  <div class="stat"><div class="sn">36</div><div class="sl">Müşteri Yorumu</div></div>
+  <div class="stat"><div class="sn">7/7</div><div class="sl">Gün Açık</div></div>
+  <div class="stat"><div class="sn">14H</div><div class="sl">Günlük Hizmet</div></div>
+</div>
+<section id="hizmetler">
+  <div class="sh"><div class="lbl">Hizmetlerimiz</div><h2>NE SUNUYORUZ</h2><p class="sub">Her ihtiyaca uygun yıkama seçeneği. Self-servis ya da tam hizmet — seçim sizin.</p></div>
+  <div class="sg">
+    <div class="sc"><div class="stag">Popüler</div><span class="si">🩷</span><div class="sname">Pembe Köpük</div><p class="sdesc">Aracı daha uzun süre parlak tutan özel pembe köpük formülü. Yüksek temizleme gücü ile mükemmel sonuç.</p><div class="sprice">≈ 60₺ / jeton</div></div>
+    <div class="sc"><span class="si">🌿</span><div class="sname">Yeşil Köpük</div><p class="sdesc">Standart yıkama köpüğü. Etkili ve ekonomik temizlik için ideal seçenek.</p><div class="sprice">≈ 60₺ / jeton</div></div>
+    <div class="sc"><span class="si">💧</span><div class="sname">Yüksek Basınçlı Su</div><p class="sdesc">Uzun süreli yüksek basınçlı su kullanımı. Ön yıkama ve durulama için mükemmel.</p><div class="sprice">≈ 60₺ / jeton</div></div>
+    <div class="sc"><span class="si">✨</span><div class="sname">Pasta & Cila</div><p class="sdesc">Profesyonel pasta ve cila uygulaması. Aracınızın boyasını korur, parlaklığını artırır.</p><div class="sprice">Fiyat için arayın</div></div>
+    <div class="sc"><div class="stag">Detaylı</div><span class="si">🧹</span><div class="sname">Detaylı İç Temizlik</div><p class="sdesc">Araç içinin aşırı ayrıntılı temizliği. Her köşe, her detay özenle temizlenir.</p><div class="sprice">Fiyat için arayın</div></div>
+    <div class="sc"><span class="si">🔧</span><div class="sname">Lastik & Bez Makinesi</div><p class="sdesc">Lastik parlatma ve tek kullanımlık bez makinesi. Piyasada nadir bulunan ekipmanlar.</p><div class="sprice">Dahil</div></div>
+  </div>
+</section>
+<section id="nasil">
+  <div class="lbl">Self Servis</div><h2>NASIL ÇALIŞIR</h2>
+  <div class="steps">
+    <div class="sl2">
+      <div class="step"><div class="snum">01</div><div class="stc"><h3>Gel ve Park Et</h3><p>Firuzköy, Tiryaki Suyu Cd. No:23 adresine gel, uygun bir kabine park et.</p></div></div>
+      <div class="step"><div class="snum">02</div><div class="stc"><h3>Jeton Al</h3><p>Makineden jeton satın al. Su, yeşil köpük ve pembe köpük yaklaşık 60₺'dir.</p></div></div>
+      <div class="step"><div class="snum">03</div><div class="stc"><h3>Yıkamaya Başla</h3><p>Tabanca makinesi, hava, köpük ve su ekipmanlarını kullanarak aracını istediğin gibi yıka.</p></div></div>
+      <div class="step"><div class="snum">04</div><div class="stc"><h3>Son Dokunuşlar</h3><p>Tek kullanımlık bez makinesi ve lastik parlatma ile mükemmel son görünüme kavuş.</p></div></div>
+    </div>
+    <div class="sv">
+      <div class="rings"><div class="ring"></div><div class="ring"></div><div class="ring"></div></div>
+      <div class="svi"><span class="bi">🚗</span><div style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:3px;color:var(--gray);text-transform:uppercase;margin-top:16px;">Self Servis Kabinler</div></div>
+    </div>
+  </div>
+</section>
+<section id="yorumlar">
+  <div class="lbl">Müşteri Yorumları</div><h2>NE DİYORLAR</h2>
+  <div class="rh"><div class="rnum">5.0</div><div><div class="rstars">★★★★★</div><div class="rmeta">36 Google yorumu</div></div></div>
+  <div class="rg">
+    <div class="rc"><div class="rs">★★★★★</div><p class="rt">"Kaliteli araç yıkamanın bence tam adresi. İster self servis jeton alarak kendin yıkıyorsun, istersen kendi ekipleri yıkıyorlar. Çok memnun kaldım, herkese tavsiye ederim."</p><div class="ra"><div class="rav">BD</div><div><div class="rname">Burak Dalkılıç</div><div class="rdate">2 ay önce</div></div></div></div>
+    <div class="rc"><div class="rs">★★★★★</div><p class="rt">"Pembe köpük çok iyi. Yıkama sonrası bez ve lastik parlatma hizmeti çok başarılı — piyasada olmayan bir hizmet anlayışı. İlgili ve güler yüzlüler."</p><div class="ra"><div class="rav">BB</div><div><div class="rname">Berkant Balcıoğlu</div><div class="rdate">1 yıl önce</div></div></div></div>
+    <div class="rc"><div class="rs">★★★★★</div><p class="rt">"Çok kaliteli araç yıkıyorlar. Pasta cila, pembe köpük, hava ve tabanca makinesi, tek kullanımlık bez makinesi ve daha niceleri. Yüksek segment yıkama, jetonlar sadece 60₺ civarında."</p><div class="ra"><div class="rav">E</div><div><div class="rname">eym1n52</div><div class="rdate">7 ay önce</div></div></div></div>
+  </div>
+</section>
+<section id="saatler">
+  <div class="lbl">Çalışma Saatleri & İletişim</div><h2>BİZE ULAŞIN</h2>
+  <div class="hc">
+    <div>
+      <div class="hr"><span class="hday">Pazartesi</span><span class="htime">09:00 – 23:00 <span class="ob">Açık</span></span></div>
+      <div class="hr"><span class="hday">Salı</span><span class="htime">09:00 – 23:00</span></div>
+      <div class="hr"><span class="hday">Çarşamba</span><span class="htime">09:00 – 23:00</span></div>
+      <div class="hr"><span class="hday">Perşembe</span><span class="htime">09:00 – 23:00</span></div>
+      <div class="hr"><span class="hday">Cuma</span><span class="htime">09:00 – 23:00</span></div>
+      <div class="hr"><span class="hday">Cumartesi</span><span class="htime">09:00 – 23:00</span></div>
+      <div class="hr"><span class="hday">Pazar</span><span class="htime">09:00 – 23:00</span></div>
+    </div>
+    <div class="cp">
+      <div class="ci"><div class="cico">📍</div><div><div class="clbl">Adres</div><div class="cval">Firuzköy, Tiryaki Suyu Cd. No:23<br>34600 Avcılar / İstanbul</div></div></div>
+      <div class="ci"><div class="cico">📞</div><div><div class="clbl">Telefon</div><div class="cval"><a href="tel:+905462125887">+90 546 212 58 87</a></div></div></div>
+      <div class="ci"><div class="cico">🕘</div><div><div class="clbl">Çalışma Saatleri</div><div class="cval">Her gün 09:00 – 23:00</div></div></div>
+      <div class="ci"><div class="cico">⭐</div><div><div class="clbl">Google Puanı</div><div class="cval">5.0 / 5.0 · 36 Yorum</div></div></div>
+      <a href="https://maps.app.goo.gl/46KVfqWcUEabd6qP8" target="_blank" class="mb">🗺️ Haritada Gör</a>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="fl">SHINE<span>.</span>AUTO WASH</div>
+  <div class="fi">© 2025 Shine Auto Wash · Avcılar, İstanbul</div>
+  <div class="flinks"><a href="tel:+905462125887">Ara</a><a href="https://maps.app.goo.gl/46KVfqWcUEabd6qP8" target="_blank">Harita</a></div>
+</footer>
+<script>
+const cursor=document.getElementById('cursor'),cr=document.getElementById('cr');
+document.addEventListener('mousemove',e=>{cursor.style.left=e.clientX+'px';cursor.style.top=e.clientY+'px';setTimeout(()=>{cr.style.left=e.clientX+'px';cr.style.top=e.clientY+'px'},80)});
+document.querySelectorAll('a,button').forEach(el=>{el.addEventListener('mouseenter',()=>{cursor.style.width='20px';cursor.style.height='20px';cr.style.width='56px';cr.style.height='56px'});el.addEventListener('mouseleave',()=>{cursor.style.width='12px';cursor.style.height='12px';cr.style.width='36px';cr.style.height='36px'})});
+const sl=document.getElementById('sl');
+window.addEventListener('scroll',()=>{const p=window.scrollY/(document.body.scrollHeight-window.innerHeight)*100;sl.style.width=p+'%'});
+</script>
+</body>
+</html>
